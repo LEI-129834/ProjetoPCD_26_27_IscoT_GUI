@@ -1,7 +1,5 @@
 package iscot.events;
 
-import java.awt.geom.Area;
-
 import iscot.enums.Areas;
 import iscot.enums.AirConditioningMode;
 

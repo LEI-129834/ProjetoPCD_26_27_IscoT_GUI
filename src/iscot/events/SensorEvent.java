@@ -5,17 +5,14 @@ import iscot.enums.Type;
 import java.sql.Time;
 
 public abstract class SensorEvent extends Event {
-    private double value;
-    public Type getType(){
-        return Type.SENSOR;
-    }
+    private final double value;
 
     protected SensorEvent(Areas area, double value){
-        super(area);
+        super(area, Type.SENSOR);
         this.value = value;
     }
 
-    double getValue(){
+    public double getValue(){
         return value;
     }
 
