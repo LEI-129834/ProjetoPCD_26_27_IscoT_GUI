@@ -5,6 +5,8 @@ import iscot.enums.Areas;
 import iscot.events.LightSensorEvent;
 import java.awt.BorderLayout;
 import java.io.IOException;
+import java.net.Socket;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -26,7 +28,7 @@ public class LightSensor {
 		}
 		else {
 			// TODO connect to the server
-
+			
 			// TODO register with the server
 			Areas area=Areas.valueOf(args[2]);
 			
