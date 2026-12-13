@@ -48,30 +48,12 @@ public class Ventilator {
 			janela.setMinimumSize(janela.getSize());
 			janela.pack();
 			janela.setVisible(true);
-			
-			Thread.sleep(5000);
-			ventilator.setAtivo(true);
 
-			// TODO: receive and handle messages from server
 			connection.listen(obj ->{
 				if( obj instanceof AreaVentilationOrderEvent event){
 					ventilator.setAtivo(event.getState());
 				}
 			});
-			
-			// TODO: for first phase: create an appropriate event hardcoded locally and change the GUI accordingly
-			System.out.println("A aguardar 5 segundos para ligar o ventilador...");
-			Thread.sleep(5000);
-			
-			AreaVentilationOrderEvent eventoLigar = new AreaVentilationOrderEvent(area, true);
-			System.out.println("Ordem local recebida: " + eventoLigar.toString());
-			ventilator.setAtivo(true);
-			
-			Thread.sleep(5000);
-			AreaVentilationOrderEvent eventoDesligar = new AreaVentilationOrderEvent(area, false);
-			System.out.println("Ordem local recebida: " + eventoDesligar.toString());
-			ventilator.setAtivo(false);
-
 		}
 	}
 }

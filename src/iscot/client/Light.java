@@ -49,30 +49,12 @@ public class Light{
 			janela.setMinimumSize(janela.getSize());
 			janela.pack();
 			janela.setVisible(true);
-			
-			Thread.sleep(5000);
-			luz.setAtivo(true);
 
-			// TODO: receive and handle messages from server
 			connection.listen(obj ->{
 				if( obj instanceof AreaLightingOrderEvent event){
 					luz.setAtivo(event.getState());
 				}
 			});
-			
-			// TODO: for first phase: create an appropriate event hardcoded locally and change the GUI accordingly
-			System.out.println("A aguardar 5 segundos para ligar a luz...");
-			Thread.sleep(5000);
-			
-			AreaLightingOrderEvent eventoLigar = new AreaLightingOrderEvent(area, true);
-			System.out.println("Ordem local recebida: " + eventoLigar.toString());
-			luz.setAtivo(true);
-			
-			Thread.sleep(5000);
-			AreaLightingOrderEvent eventoDesligar = new AreaLightingOrderEvent(area, false);
-			System.out.println("Ordem local recebida: " + eventoDesligar.toString());
-			luz.setAtivo(false);
-
 		}
 	}
 }

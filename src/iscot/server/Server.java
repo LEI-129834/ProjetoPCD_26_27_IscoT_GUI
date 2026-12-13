@@ -46,15 +46,20 @@ public class Server {
     public void handleEvent(ClientHandler clientHandler, Object msg) {
         System.out.println("Received message from client ID=" + clientHandler.getClientID() + ": " + msg);
 
+        List<ClientHandler> clientes;
+        synchronized (this) {
+            clientes = new ArrayList<>(clientList);
+        }
+
         if(msg instanceof SensorEvent sensorEvent){
-            for(ClientHandler cliente: clientList){
+            for(ClientHandler cliente: clientes){
                 if(cliente.getArea() == sensorEvent.getArea() && cliente.getType() == Type.DECIDER){
                     cliente.sendEvent(sensorEvent);
                 }
             }
         }
         if(msg instanceof HighLevelOrderEvent highLevelOrderEvent){
-            for(ClientHandler cliente: clientList){
+            for(ClientHandler cliente: clientes){
                 if(cliente.getArea() == highLevelOrderEvent.getArea() && cliente.getType() == Type.ACTUATOR){
                     cliente.sendEvent(highLevelOrderEvent);
                 }

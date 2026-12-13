@@ -36,7 +36,7 @@ public class AC {
 			Areas area=Areas.valueOf(args[2]);
 			ClientConnection connection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
 			
-			JFrame janela = new JFrame("Ventilador em "+area);
+			JFrame janela = new JFrame("Ar Condicionado em "+area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
 		
@@ -51,14 +51,10 @@ public class AC {
 			janela.setMinimumSize(janela.getSize());
 			janela.pack();
 			janela.setVisible(true);
-			
-			Thread.sleep(5000);
-			ac.setAtivo(true);
 
-			// TODO: receive and handle messages from server
 			connection.listen(obj ->{
 				if( obj instanceof AreaTemperatureOrderEvent event){
-				ac.setModo(event.getMode());
+					ac.setModo(event.getMode());
 				}
 				else if (obj instanceof AreaVentilationOrderEvent event){
 					if(event.getState()){
@@ -69,25 +65,6 @@ public class AC {
 					}
 				}
 			});
-			
-			// TODO: for first phase: create an appropriate event hardcoded locally and change the GUI accordingly
-			System.out.println("A aguardar 5 segundos para ligar o AC...");
-			Thread.sleep(5000);
-			
-			AreaTemperatureOrderEvent eventoFrio = new AreaTemperatureOrderEvent(area, AirConditioningMode.Frio); 
-			System.out.println("Ordem local recebida: " + eventoFrio.toString());
-			ac.setAtivo(true);
-			AreaTemperatureOrderEvent eventoCalor = new AreaTemperatureOrderEvent(area, AirConditioningMode.Aquecimento); 
-			System.out.println("Ordem local recebida: " + eventoCalor.toString());
-			ac.setAtivo(true);
-			AreaTemperatureOrderEvent eventoVentilacao = new AreaTemperatureOrderEvent(area, AirConditioningMode.Ventilação); 
-			System.out.println("Ordem local recebida: " + eventoVentilacao.toString());
-			ac.setAtivo(true);
-
-			Thread.sleep(5000);
-			AreaTemperatureOrderEvent eventoDesligar = new AreaTemperatureOrderEvent(area, AirConditioningMode.Desligado); 
-			System.out.println("Ordem local recebida: " + eventoDesligar.toString());
-			ac.setAtivo(false);
 		}
 	}
 }

@@ -34,7 +34,7 @@ public class Irrigation {
 			Areas area=Areas.valueOf(args[2]);
 			ClientConnection connection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
 
-			JFrame janela = new JFrame("Ventilador em "+area);
+			JFrame janela = new JFrame("Irrigação em "+area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
 		
@@ -49,29 +49,12 @@ public class Irrigation {
 			janela.setMinimumSize(janela.getSize());
 			janela.pack();
 			janela.setVisible(true);
-			
-			Thread.sleep(5000);
-			rega.setAtivo(true);
 
-			// TODO: receive and handle messages from server
 			connection.listen(obj ->{
 				if( obj instanceof AreaIrrigationOrderEvent event){
 					rega.setAtivo(event.getState());
 				}
 			});
-
-			// TODO: for first phase: create an appropriate event hardcoded locally and change the GUI accordingly
-			System.out.println("A aguardar 5 segundos para ligar a Rega...");
-			Thread.sleep(5000);
-			
-			AreaIrrigationOrderEvent eventoLigar = new AreaIrrigationOrderEvent(area, true);
-			System.out.println("Ordem local recebida: " + eventoLigar.toString());
-			rega.setAtivo(true);
-			
-			Thread.sleep(5000);
-			AreaIrrigationOrderEvent eventoDesligar = new AreaIrrigationOrderEvent(area, false);
-			System.out.println("Ordem local recebida: " + eventoDesligar.toString());
-			rega.setAtivo(false);
 		}
 	}
 }
