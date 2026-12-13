@@ -5,6 +5,7 @@ import iscot.enums.AirConditioningMode;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.AreaTemperatureOrderEvent;
+import iscot.events.AreaVentilationOrderEvent;
 
 import java.awt.BorderLayout;
 import java.io.IOException;
@@ -57,7 +58,15 @@ public class AC {
 			// TODO: receive and handle messages from server
 			connection.listen(obj ->{
 				if( obj instanceof AreaTemperatureOrderEvent event){
-					ac.setModo(event.getMode());
+				ac.setModo(event.getMode());
+				}
+				else if (obj instanceof AreaVentilationOrderEvent event){
+					if(event.getState()){
+						if(ac.getModo() == AirConditioningMode.Desligado) ac.setModo(AirConditioningMode.Ventilação);
+					}
+					else{
+						if(ac.getModo() == AirConditioningMode.Ventilação) ac.setModo(AirConditioningMode.Desligado);
+					}
 				}
 			});
 			

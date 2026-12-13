@@ -6,6 +6,10 @@ import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
 
+import iscot.enums.Type;
+import iscot.events.HighLevelOrderEvent;
+import iscot.events.SensorEvent;
+
 public class Server {
     private static final int DEFAULT_PORT = 9000;
 
@@ -41,6 +45,21 @@ public class Server {
 
     public void handleEvent(ClientHandler clientHandler, Object msg) {
         System.out.println("Received message from client ID=" + clientHandler.getClientID() + ": " + msg);
+
+        if(msg instanceof SensorEvent sensorEvent){
+            for(ClientHandler cliente: clientList){
+                if(cliente.getArea() == sensorEvent.getArea() && cliente.getType() == Type.DECIDER){
+                    cliente.sendEvent(sensorEvent);
+                }
+            }
+        }
+        if(msg instanceof HighLevelOrderEvent highLevelOrderEvent){
+            for(ClientHandler cliente: clientList){
+                if(cliente.getArea() == highLevelOrderEvent.getArea() && cliente.getType() == Type.ACTUATOR){
+                    cliente.sendEvent(highLevelOrderEvent);
+                }
+            }
+        }
     }
 
     public synchronized void registerClient(ClientHandler clientHandler){
