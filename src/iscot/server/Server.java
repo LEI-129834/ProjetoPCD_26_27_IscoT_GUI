@@ -43,12 +43,12 @@ public class Server {
         System.out.println("Received message from client ID=" + clientHandler.getClientID() + ": " + msg);
     }
 
-    public void registerClient(ClientHandler clientHandler){
+    public synchronized void registerClient(ClientHandler clientHandler){
         clientList.add(clientHandler);
         System.out.println("O cliente:" + clientHandler + " foi adicionado.");
     }
 
-    public void unregisterClient(ClientHandler clientHandler){
+    public synchronized void unregisterClient(ClientHandler clientHandler){
         clientList.remove(clientHandler);
         System.out.println("O cliente:" + clientHandler + " foi removido.");
     }
