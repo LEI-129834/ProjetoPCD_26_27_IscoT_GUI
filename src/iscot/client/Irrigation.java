@@ -35,10 +35,15 @@ public class Irrigation {
 			System.err.println("Invalid arguments!");
 		}
 		else {
-			// TODO connect to server
-			
-			// TODO register with the server
+			// TODO register with the server && TODO connect to server
+			ClientConnection connection;
 			Areas area=Areas.valueOf(args[2]);
+			try {
+				connection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
+			} catch (Exception e) {
+				System.err.println("Error connecting to server: " + e.getMessage());
+				return;
+			}
 			
 			JFrame janela = new JFrame("Ventilador em "+area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -60,6 +65,12 @@ public class Irrigation {
 			rega.setAtivo(true);
 
 			// TODO: receive and handle messages from server
+			connection.listen(obj -> {
+				if (obj instanceof AreaIrrigationOrderEvent) {
+					AreaIrrigationOrderEvent event = (AreaIrrigationOrderEvent) obj;
+					rega.setAtivo(event.getState());
+				}
+			});
 			
 			// TODO: for first phase: create an appropriate event hardcoded locally and change the GUI accordingly
 			System.out.println("A aguardar 5 segundos para ligar a Rega...");

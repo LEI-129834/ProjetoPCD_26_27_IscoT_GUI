@@ -39,13 +39,11 @@ public class Server {
 
     public void registerClient(ClientHandler clientHandler) {
         clients.add(clientHandler);
-        System.out.println("Client registered: ID=" + clientHandler.getClientId() + ", Area=" + clientHandler.getArea() + ", Type=" + clientHandler.getState());
-        throw new UnsupportedOperationException("Unimplemented method 'registerClient'");
+        System.out.println("Client registered: ID=" + clientHandler.getClientId() + ", Area=" + clientHandler.getArea() + ", Type=" + clientHandler.getType());
     }
     public void unregisterClient(ClientHandler clientHandler) {
         clients.remove(clientHandler);
         System.out.println("Client unregistered: ID=" + clientHandler.getClientId());
-        throw new UnsupportedOperationException("Unimplemented method 'unregisterClient'");
     }
 
     
@@ -66,7 +64,6 @@ public class Server {
 
     public void handleEvent(ClientHandler clientHandler, Object msg) {
         System.out.println("Received message from client ID=" + clientHandler.getClientId() + ": " + msg);
-        throw new UnsupportedOperationException("Unimplemented method 'handleEvent'");
     }
 
     

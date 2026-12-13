@@ -7,7 +7,7 @@ import java.net.Socket;
 import iscot.enums.*;
 import iscot.events.RegistrationEvent;
 
-public class ClientHandler extends Thread{
+public class ClientHandler implements Runnable {
 
     private ObjectInputStream in;
     private ObjectOutputStream out;

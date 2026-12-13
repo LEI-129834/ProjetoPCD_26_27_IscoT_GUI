@@ -36,16 +36,9 @@ public class Light{
 			System.err.println("Invalid arguments!");
 		}
 		else {
-			// TODO connect to server
-			InetAddress serverAddress = InetAddress.getByName(args[0]);
-			Socket socket = new Socket(serverAddress, Integer.parseInt(args[1]));
-			ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
-			ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
-
-			// TODO register with the server
+			// TODO register with the server && TODO connect to server
 			Areas area=Areas.valueOf(args[2]);
-			out.writeObject(new iscot.events.RegistrationEvent(area, Type.ACTUATOR));
-			out.flush();
+			ClientConnection connection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
 			
 			JFrame janela = new JFrame("Iluminação em "+area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -67,22 +60,12 @@ public class Light{
 			luz.setAtivo(true);
 
 			// TODO: receive and handle messages from server
-			try{
-				while(true){
-					Object obj = in.readObject();
-					if (obj instanceof AreaLightingOrderEvent) {
-						AreaLightingOrderEvent event = (AreaLightingOrderEvent) obj;
-						System.out.println("Ordem recebida: " + event.toString());
-						luz.setAtivo(event.getState());
-					}
+			connection.listen(obj ->{
+				if (obj instanceof AreaLightingOrderEvent){
+					AreaLightingOrderEvent event = (AreaLightingOrderEvent) obj;
+					luz.setAtivo(event.getState());
 				}
-			} catch (IOException | ClassNotFoundException e) {
-				System.err.println("Error handling server messages: " + e.getMessage());
-			} finally {
-				in.close();
-				out.close();
-				socket.close();
-			}
+			});
 
 			// TODO: for first phase: create an appropriate event hardcoded locally and change the GUI accordingly
 			System.out.println("A aguardar 5 segundos para ligar a luz...");
