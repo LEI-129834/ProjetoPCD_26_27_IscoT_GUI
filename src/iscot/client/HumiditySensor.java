@@ -2,8 +2,11 @@ package iscot.client;
 
 import iscot.client.gui.SensorControl;
 import iscot.enums.Areas;
+import iscot.enums.Type;
 import iscot.events.HumiditySensorEvent;
 import java.awt.BorderLayout;
+import java.io.IOException;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -18,16 +21,14 @@ public class HumiditySensor {
 	 * @throws NumberFormatException 
 	 * @throws InterruptedException 
 	 */
-	public static void main(String[] args) throws NumberFormatException, InterruptedException {
+	public static void main(String[] args) throws NumberFormatException, InterruptedException, IOException {
 		if(args.length!=3) {
 			System.err.println("Invalid arguments!");
 		}
 		else {
-			// TODO connect to the server
-
-			// TODO register with the server
+			// TODO register with the server && TODO connect to the server
 			Areas area=Areas.valueOf(args[2]);
-			
+			ClientConnection connection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.SENSOR);
 
 			JFrame janela = new JFrame("Humidade do ar em "+area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -42,6 +43,7 @@ public class HumiditySensor {
 				    	// TODO handle change in sensor
 				    	HumiditySensorEvent event = new HumiditySensorEvent(area, valor);
 						System.out.print(event);
+						connection.send(event);
 				    });
 			painel.add(sensorControl,BorderLayout.CENTER);
 			janela.setContentPane(painel);

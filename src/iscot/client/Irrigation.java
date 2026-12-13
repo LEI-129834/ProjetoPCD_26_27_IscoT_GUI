@@ -4,7 +4,7 @@ import iscot.client.gui.IrrigationIcon;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.AreaIrrigationOrderEvent;
-import iscot.server.ClientConnection;
+
 import java.awt.BorderLayout;
 import java.io.IOException;
 import java.net.UnknownHostException;

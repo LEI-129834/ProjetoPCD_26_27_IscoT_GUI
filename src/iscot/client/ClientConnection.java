@@ -1,4 +1,4 @@
-package iscot.server;
+package iscot.client;
 
 import iscot.enums.Areas;
 import iscot.enums.Type;
@@ -24,7 +24,7 @@ public class ClientConnection {
         send(new RegistrationEvent(area, type));
     }
 
-    private synchronized void send(Object event){
+    public synchronized void send(Object event){
         try {
             out.reset();
             out.writeObject(event);

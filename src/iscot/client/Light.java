@@ -4,7 +4,7 @@ import iscot.client.gui.LightIcon;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.AreaLightingOrderEvent;
-import iscot.server.ClientConnection;
+
 import java.awt.BorderLayout;
 import java.io.IOException;
 import java.net.UnknownHostException;
