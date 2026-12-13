@@ -36,7 +36,7 @@ public class Decider {
                 }
                 else if (obj instanceof LightSensorEvent lightEvent) {
                     boolean turnOn = lightEvent.getValue() < 350;
-                    connection.send(new AreaIrrigationOrderEvent(area, turnOn));
+                    connection.send(new AreaLightingOrderEvent(area, turnOn));
                 }
                 else if (obj instanceof TemperatureSensorEvent tempEvent){
                     AirConditioningMode modoAC;
