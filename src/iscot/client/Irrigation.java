@@ -1,22 +1,15 @@
 package iscot.client;
 
-import java.awt.BorderLayout;
-import java.awt.GridLayout;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.net.Socket;
-import java.net.UnknownHostException;
-
-import javax.swing.BorderFactory;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-
-import iscot.client.gui.LightIcon;
 import iscot.client.gui.IrrigationIcon;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.AreaIrrigationOrderEvent;
+import iscot.server.ClientConnection;
+import java.awt.BorderLayout;
+import java.io.IOException;
+import java.net.UnknownHostException;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
 
 public class Irrigation {
 
@@ -35,11 +28,12 @@ public class Irrigation {
 			System.err.println("Invalid arguments!");
 		}
 		else {
-			// TODO connect to server
+
 			
-			// TODO register with the server
+			// TODO register with the server && TODO connect to server
 			Areas area=Areas.valueOf(args[2]);
-			
+			ClientConnection connection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
+
 			JFrame janela = new JFrame("Ventilador em "+area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
@@ -60,7 +54,13 @@ public class Irrigation {
 			rega.setAtivo(true);
 
 			// TODO: receive and handle messages from server
-			
+			connection.listen(obj ->{
+				if( obj instanceof AreaIrrigationOrderEvent){
+					AreaIrrigationOrderEvent event = (AreaIrrigationOrderEvent) obj;
+					rega.setAtivo(event.getState());
+				}
+			});
+
 			// TODO: for first phase: create an appropriate event hardcoded locally and change the GUI accordingly
 			System.out.println("A aguardar 5 segundos para ligar a Rega...");
 			Thread.sleep(5000);
