@@ -24,10 +24,14 @@ public class ClientConnection {
         send(new RegistrationEvent(area, type));
     }
 
-    private synchronized void send(Object event) throws IOException{
-        out.reset();
-        out.writeObject(event);
-        out.flush();
+    private synchronized void send(Object event){
+        try {
+            out.reset();
+            out.writeObject(event);
+            out.flush();
+        } catch (IOException ex) {
+            System.err.println("Error sending event: " + ex.getMessage());
+        }
     }
 
     public void close() throws IOException{
