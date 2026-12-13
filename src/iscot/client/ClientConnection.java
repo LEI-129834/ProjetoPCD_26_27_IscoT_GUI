@@ -26,7 +26,7 @@ public class ClientConnection {
         send(new RegistrationEvent(area, type));
     }
 
-    private synchronized void send(Object event) throws IOException {
+    public synchronized void send(Object event){
         try {
             out.reset();
             out.writeObject(event);
