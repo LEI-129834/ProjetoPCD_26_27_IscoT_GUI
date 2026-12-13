@@ -46,12 +46,17 @@ public class Ventilator {
 			janela.setContentPane(painel);
 			janela.setLocation(600, 400);
 			janela.setMinimumSize(janela.getSize());
+			//---------------Historico--------------
+			ActionHistoryPanel historyPanel = new ActionHistoryPanel();
+			painel.add(historyPanel, BorderLayout.SOUTH);
+			//-------------Fim Historico------------
 			janela.pack();
 			janela.setVisible(true);
 
 			connection.listen(obj ->{
 				if( obj instanceof AreaVentilationOrderEvent event){
 					ventilator.setAtivo(event.getState());
+					historyPanel.addAction(event.getState() ? "Ventilador ligado" : "Ventilador desligado");
 				}
 			});
 		}

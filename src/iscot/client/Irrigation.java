@@ -47,12 +47,17 @@ public class Irrigation {
 			janela.setContentPane(painel);
 			janela.setLocation(600, 400);
 			janela.setMinimumSize(janela.getSize());
+			//---------------Historico--------------
+			ActionHistoryPanel historyPanel = new ActionHistoryPanel();
+			painel.add(historyPanel, BorderLayout.SOUTH);
+			//-------------Fim Historico------------
 			janela.pack();
 			janela.setVisible(true);
 
 			connection.listen(obj ->{
 				if( obj instanceof AreaIrrigationOrderEvent event){
 					rega.setAtivo(event.getState());
+					historyPanel.addAction(event.getState() ? "Rega ligada" : "Rega desligada");
 				}
 			});
 		}
