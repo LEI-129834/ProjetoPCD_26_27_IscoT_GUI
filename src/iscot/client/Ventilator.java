@@ -54,8 +54,7 @@ public class Ventilator {
 
 			// TODO: receive and handle messages from server
 			connection.listen(obj ->{
-				if( obj instanceof AreaVentilationOrderEvent){
-					AreaVentilationOrderEvent event = (AreaVentilationOrderEvent) obj;
+				if( obj instanceof AreaVentilationOrderEvent event){
 					ventilator.setAtivo(event.getState());
 				}
 			});

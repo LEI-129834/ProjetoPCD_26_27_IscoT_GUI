@@ -55,8 +55,7 @@ public class Irrigation {
 
 			// TODO: receive and handle messages from server
 			connection.listen(obj ->{
-				if( obj instanceof AreaIrrigationOrderEvent){
-					AreaIrrigationOrderEvent event = (AreaIrrigationOrderEvent) obj;
+				if( obj instanceof AreaIrrigationOrderEvent event){
 					rega.setAtivo(event.getState());
 				}
 			});

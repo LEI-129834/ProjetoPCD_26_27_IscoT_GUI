@@ -55,8 +55,7 @@ public class Light{
 
 			// TODO: receive and handle messages from server
 			connection.listen(obj ->{
-				if( obj instanceof AreaLightingOrderEvent){
-					AreaLightingOrderEvent event = (AreaLightingOrderEvent) obj;
+				if( obj instanceof AreaLightingOrderEvent event){
 					luz.setAtivo(event.getState());
 				}
 			});

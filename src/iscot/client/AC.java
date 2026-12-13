@@ -56,8 +56,7 @@ public class AC {
 
 			// TODO: receive and handle messages from server
 			connection.listen(obj ->{
-				if( obj instanceof AreaTemperatureOrderEvent){
-				AreaTemperatureOrderEvent event = (AreaTemperatureOrderEvent) obj;
+				if( obj instanceof AreaTemperatureOrderEvent event){
 					ac.setModo(event.getMode());
 				}
 			});
