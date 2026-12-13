@@ -53,7 +53,18 @@ public class ClientHandler implements Runnable {
 
     public void doConnections() throws IOException{
         out = new ObjectOutputStream(socket.getOutputStream());
+        out.flush();
         in = new ObjectInputStream(socket.getInputStream());
+    }
+
+    public synchronized void sendEvent(Object event){
+        try {
+            out.reset();
+            out.writeObject(event);
+            out.flush();
+        } catch (IOException ex) {
+            System.err.println("Error sending event: " + ex.getMessage());
+        }
     }
 
     @Override
