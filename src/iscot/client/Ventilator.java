@@ -5,6 +5,7 @@ import java.awt.GridLayout;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.InetAddress;
 import java.net.Socket;
 import java.net.UnknownHostException;
 
@@ -36,9 +37,15 @@ public class Ventilator {
 		}
 		else {
 			// TODO connect to server
+			InetAddress serverAddress = InetAddress.getByName(args[0]);
+			Socket socket = new Socket(serverAddress, Integer.parseInt(args[1]));
+			ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
+			ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
 			
 			// TODO register with the server
 			Areas area=Areas.valueOf(args[2]);
+			out.writeObject(new iscot.events.RegistrationEvent(area, Type.ACTUATOR));
+			out.flush();
 			
 			JFrame janela = new JFrame("Ventilador em "+area);
 			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -60,6 +67,22 @@ public class Ventilator {
 			ventilator.setAtivo(true);
 
 			// TODO: receive and handle messages from server
+			try{
+				while(true){
+					Object obj = in.readObject();
+					if (obj instanceof AreaVentilationOrderEvent) {
+						AreaVentilationOrderEvent event = (AreaVentilationOrderEvent) obj;
+						System.out.println("Ordem recebida: " + event.toString());
+						ventilator.setAtivo(event.getState());
+					}
+				}
+			} catch (IOException | ClassNotFoundException e) {
+				System.err.println("Error handling server messages: " + e.getMessage());
+			} finally {
+				in.close();
+				out.close();
+				socket.close();
+			}
 			
 			// TODO: for first phase: create an appropriate event hardcoded locally and change the GUI accordingly
 			System.out.println("A aguardar 5 segundos para ligar o ventilador...");
