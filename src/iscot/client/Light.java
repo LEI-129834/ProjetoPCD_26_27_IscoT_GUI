@@ -1,65 +1,47 @@
 package iscot.client;
 
+import iscot.client.gui.ActionHistoryPanel;
 import iscot.client.gui.LightIcon;
 import iscot.enums.Areas;
 import iscot.enums.Type;
 import iscot.events.AreaLightingOrderEvent;
-
 import java.awt.BorderLayout;
 import java.io.IOException;
 import java.net.UnknownHostException;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-public class Light{
-    /**
-	 * 
-	 * @param server address and port
-	 * @param roomName: string
-	 * @throws IOException 
-	 * @throws UnknownHostException 
-	 * @throws NumberFormatException 
-	 * @throws InterruptedException 
-	 * @throws ClassNotFoundException 
-	 */
+public class Light {
 
     public static void main(String[] args) throws NumberFormatException, UnknownHostException, IOException, InterruptedException, ClassNotFoundException {
-		if(args.length!=3) {
-			System.err.println("Invalid arguments!");
-		}
-		else {
-			
-			
-			// TODO register with the server && TODO connect to server
-			Areas area=Areas.valueOf(args[2]);
-			ClientConnection connection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
-			
-			JFrame janela = new JFrame("Iluminação em "+area);
-			janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        if (args.length != 3) {
+            System.err.println("Invalid arguments!");
+        } else {
+            Areas area = Areas.valueOf(args[2]);
+            ClientConnection connection = new ClientConnection(args[0], Integer.parseInt(args[1]), area, Type.ACTUATOR);
 
-		
-			
-			// Criar os componentes gráficos
-			JPanel painel=new JPanel();
-			painel.setLayout(new BorderLayout());
-			LightIcon luz = new LightIcon();
-			painel.add(luz,BorderLayout.CENTER);
-			janela.setContentPane(painel);
-			janela.setLocation(600, 400);
-			janela.setMinimumSize(janela.getSize());
-			//---------------Historico--------------
-			ActionHistoryPanel historyPanel = new ActionHistoryPanel();
-			painel.add(historyPanel, BorderLayout.SOUTH);
-			//-------------Fim Historico------------
-			janela.pack();
-			janela.setVisible(true);
+            JFrame janela = new JFrame("Iluminação em " + area);
+            janela.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-			connection.listen(obj ->{
-				if( obj instanceof AreaLightingOrderEvent event){
-					luz.setAtivo(event.getState());
-					historyPanel.addAction(event.getState() ? "Lâmpada ligada" : "Lâmpada desligada");
-				}
-			});
-		}
-	}
+            JPanel painel = new JPanel(new BorderLayout());
+            LightIcon luz = new LightIcon();
+            ActionHistoryPanel historico = new ActionHistoryPanel();
+
+            painel.add(luz, BorderLayout.CENTER);
+            painel.add(historico, BorderLayout.SOUTH);
+
+            janela.setContentPane(painel);
+            janela.setLocation(600, 400);
+            janela.pack();
+            janela.setMinimumSize(janela.getSize());
+            janela.setVisible(true);
+
+            connection.listen(obj -> {
+                if (obj instanceof AreaLightingOrderEvent event) {
+                    luz.setAtivo(event.getState());
+                    historico.addAction(event.getState() ? "Lâmpada ligada" : "Lâmpada desligada");
+                }
+            });
+        }
+    }
 }

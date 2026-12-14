@@ -3,8 +3,6 @@ import iscot.enums.Areas;
 import iscot.enums.Type;
 
 import java.io.Serializable;
-import java.net.ServerSocket;
-import java.sql.Time;
 
 public abstract class Event implements Serializable{
     private final Areas area;

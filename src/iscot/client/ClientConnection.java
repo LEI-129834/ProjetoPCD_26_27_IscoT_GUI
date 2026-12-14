@@ -2,6 +2,8 @@ package iscot.client;
 
 import iscot.enums.Areas;
 import iscot.enums.Type;
+import iscot.events.Event;
+import iscot.events.ReceptionConfirmationMessage;
 import iscot.events.RegistrationEvent;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -12,19 +14,37 @@ import java.util.function.Consumer;
 
 public class ClientConnection {
 
-    private ObjectInputStream in;
-    private ObjectOutputStream out;
-    private Socket socket;
+    private final ObjectInputStream in;
+    private final ObjectOutputStream out;
+    private final Socket socket;
+    private final int clientID;
 
-    public ClientConnection(String IPString, int port, Areas area, Type type) throws IOException{
+    public ClientConnection(String IPString, int port, Areas area, Type type) throws IOException {
         socket = new Socket(InetAddress.getByName(IPString), port);
         out = new ObjectOutputStream(socket.getOutputStream());
         out.flush();
         in = new ObjectInputStream(socket.getInputStream());
         send(new RegistrationEvent(area, type));
+
+        try {
+            Object response = in.readObject();
+            if (response instanceof Integer id) {
+                this.clientID = id;
+            } else {
+                close();
+                throw new IOException("Registo recusado pelo servidor.");
+            }
+        } catch (ClassNotFoundException e) {
+            close();
+            throw new IOException("Resposta inválida no registo: " + e.getMessage(), e);
+        }
     }
 
-    public synchronized void send(Object event){
+    public int getClientID() {
+        return clientID;
+    }
+
+    public synchronized void send(Object event) {
         try {
             out.reset();
             out.writeObject(event);
@@ -34,17 +54,26 @@ public class ClientConnection {
         }
     }
 
-    public void close() throws IOException{
+    public void close() throws IOException {
         in.close();
         out.close();
         socket.close();
     }
 
-    public void listen(Consumer<Object> msg) throws IOException,ClassNotFoundException{
+    public void listen(Consumer<Object> msg) throws IOException, ClassNotFoundException {
         try {
-            while (true) { 
+            while (true) {
                 Object obj = in.readObject();
-                msg.accept(obj);
+                String status = "OK";
+                try {
+                    msg.accept(obj);
+                } catch (RuntimeException ex) {
+                    status = "NOK";
+                    System.err.println("Erro ao processar evento: " + ex.getMessage());
+                }
+                if (obj instanceof Event ev) {
+                    send(new ReceptionConfirmationMessage(ev, String.valueOf(clientID), status));
+                }
             }
         } finally {
             close();

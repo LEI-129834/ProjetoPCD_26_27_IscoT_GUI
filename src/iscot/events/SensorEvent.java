@@ -2,7 +2,6 @@ package iscot.events;
 
 import iscot.enums.Areas;
 import iscot.enums.Type;
-import java.sql.Time;
 
 public abstract class SensorEvent extends Event {
     private final double value;
